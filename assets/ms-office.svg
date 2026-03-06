@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Microsoft Office">
+  <defs>
+    <linearGradient id="officeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f25022" />
+      <stop offset="100%" stop-color="#d83b01" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="40" fill="#ffffff"/>
+  <path fill="url(#officeGrad)" d="M170 28 86 62v132l84 34 48-22V50Zm-20 46v108l-32-13V87Z"/>
+</svg>
