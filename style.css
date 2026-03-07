@@ -410,8 +410,9 @@ h3,
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
 .project-card {
@@ -419,31 +420,176 @@ h3,
   padding: 1px;
   border-radius: var(--radius);
   overflow: hidden;
-  transition: transform 0.28s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease, opacity 0.45s ease;
+  transform-origin: center;
 }
 
 .project-card::before {
   content: "";
   position: absolute;
   inset: -120%;
-  background: conic-gradient(from 210deg, var(--primary-a), var(--primary-b), var(--accent), var(--primary-a));
-  animation: spin 6s linear infinite;
-  opacity: 0.55;
+  background: conic-gradient(from 210deg, #27d7ff, #ff4d94, #ffe14d, #64ff8f, #27d7ff);
+  animation: spin 8s linear infinite;
+  opacity: 0.65;
 }
 
 .project-body {
   position: relative;
   z-index: 1;
   height: 100%;
+  min-height: 470px;
   border-radius: calc(var(--radius) - 1px);
-  background: linear-gradient(155deg, rgba(10, 14, 27, 0.9), rgba(16, 22, 37, 0.72));
+  background: linear-gradient(160deg, rgba(10, 12, 22, 0.95), rgba(17, 20, 35, 0.82));
   border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 1.4rem;
+  padding: 1rem;
   backdrop-filter: blur(10px);
+  display: grid;
+  grid-template-rows: 210px 1fr;
+  gap: 1rem;
+}
+
+.project-visual {
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.project-content {
+  padding: 0.2rem 0.4rem 0.5rem;
+}
+
+.maze-card .project-visual {
+  background:
+    linear-gradient(135deg, rgba(37, 255, 194, 0.2), rgba(255, 74, 167, 0.25)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 24px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 24px),
+    radial-gradient(circle at 25% 25%, #1d8fff, #10061f 65%);
+}
+
+.maze-lines {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(45deg, transparent 46%, rgba(255, 230, 97, 0.95) 48%, transparent 50%) 0 0 / 170% 170%;
+  animation: mazeShift 4s ease-in-out infinite;
+}
+
+.maze-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffee66;
+  box-shadow: 0 0 16px #ffee66;
+  top: 18%;
+  left: 12%;
+  animation: mazeDot 5s linear infinite;
+}
+
+.pong-card .project-visual {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 91, 177, 0.4), transparent 35%),
+    radial-gradient(circle at 84% 78%, rgba(23, 243, 255, 0.4), transparent 35%),
+    linear-gradient(160deg, #1a1030, #11070e);
+}
+
+.pong-paddle {
+  position: absolute;
+  width: 10px;
+  height: 64px;
+  border-radius: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pong-paddle.left {
+  left: 16px;
+  background: #33ecff;
+  box-shadow: 0 0 18px rgba(51, 236, 255, 0.75);
+  animation: paddleLeft 2.2s ease-in-out infinite;
+}
+
+.pong-paddle.right {
+  right: 16px;
+  background: #ff4f73;
+  box-shadow: 0 0 18px rgba(255, 79, 115, 0.75);
+  animation: paddleRight 2.2s ease-in-out infinite;
+}
+
+.pong-ball {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffe970;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 18px rgba(255, 233, 112, 0.8);
+  animation: pongBall 2.8s linear infinite;
+}
+
+.pong-line {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.45) 0 9px,
+    transparent 9px 18px
+  );
+}
+
+.student-card .project-visual {
+  background:
+    radial-gradient(circle at 25% 30%, rgba(119, 255, 172, 0.34), transparent 40%),
+    radial-gradient(circle at 85% 12%, rgba(255, 201, 71, 0.34), transparent 40%),
+    linear-gradient(145deg, #12122b, #0b101f);
+}
+
+.chart-bar {
+  position: absolute;
+  bottom: 20px;
+  width: 26px;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(to top, #ff595e, #ffca3a);
+}
+
+.chart-bar.b1 { left: 24px; height: 48px; animation: barBounce 2.7s ease-in-out infinite; }
+.chart-bar.b2 { left: 58px; height: 92px; animation: barBounce 2.7s ease-in-out infinite 0.2s; }
+.chart-bar.b3 { left: 92px; height: 70px; animation: barBounce 2.7s ease-in-out infinite 0.35s; }
+.chart-bar.b4 { left: 126px; height: 110px; animation: barBounce 2.7s ease-in-out infinite 0.5s; }
+
+.data-card {
+  position: absolute;
+  right: 18px;
+  top: 22px;
+  width: 110px;
+  height: 146px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.2) 0 16px,
+      transparent 16px 28px,
+      rgba(255, 255, 255, 0.14) 28px 35px,
+      transparent 35px 52px,
+      rgba(255, 255, 255, 0.14) 52px 59px,
+      transparent 59px 78px,
+      rgba(255, 255, 255, 0.14) 78px 85px,
+      transparent 85px 100%
+    );
+  box-shadow: 0 0 22px rgba(85, 252, 172, 0.25);
+  animation: cardPulse 3.5s ease-in-out infinite;
 }
 
 .project-card h3 {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   margin-bottom: 0.85rem;
 }
 
@@ -452,16 +598,64 @@ h3,
   margin-bottom: 1.2rem;
 }
 
-.project-card:hover {
-  transform: translateY(-8px) scale(1.02);
+.project-grid:hover .project-card:not(:hover) {
+  transform: scale(0.92);
+  filter: blur(1.2px);
+  opacity: 0.62;
 }
 
 .project-card:hover .project-body {
-  box-shadow: 0 0 30px rgba(14, 165, 255, 0.3), 0 0 20px rgba(127, 15, 31, 0.28);
+  box-shadow: 0 0 34px rgba(39, 215, 255, 0.26), 0 0 26px rgba(255, 77, 148, 0.26);
+}
+
+.project-card:hover {
+  z-index: 5;
+  transform: translateY(-18px) scale(1.08);
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+@keyframes mazeShift {
+  0%, 100% { transform: translateX(0) translateY(0); opacity: 0.9; }
+  50% { transform: translateX(10px) translateY(-8px); opacity: 0.55; }
+}
+
+@keyframes mazeDot {
+  0% { top: 18%; left: 12%; }
+  25% { top: 18%; left: 75%; }
+  50% { top: 65%; left: 75%; }
+  75% { top: 65%; left: 30%; }
+  100% { top: 18%; left: 12%; }
+}
+
+@keyframes pongBall {
+  0% { left: 18%; top: 30%; }
+  25% { left: 80%; top: 42%; }
+  50% { left: 38%; top: 70%; }
+  75% { left: 72%; top: 22%; }
+  100% { left: 18%; top: 30%; }
+}
+
+@keyframes paddleLeft {
+  0%, 100% { top: 46%; }
+  50% { top: 68%; }
+}
+
+@keyframes paddleRight {
+  0%, 100% { top: 62%; }
+  50% { top: 34%; }
+}
+
+@keyframes barBounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.15); }
+}
+
+@keyframes cardPulse {
+  0%, 100% { transform: scale(1); opacity: 0.82; }
+  50% { transform: scale(1.03); opacity: 1; }
 }
 
 .contact-card {
@@ -528,6 +722,21 @@ h3,
   .hero-card {
     max-width: 560px;
   }
+
+  .project-body {
+    min-height: 430px;
+    grid-template-rows: 190px 1fr;
+  }
+
+  .project-grid:hover .project-card:not(:hover) {
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
 }
 
 @media (max-width: 800px) {
@@ -571,6 +780,15 @@ h3,
 @media (max-width: 520px) {
   .hero-content h1 {
     font-size: 2.1rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-body {
+    min-height: 390px;
+    grid-template-rows: 170px 1fr;
   }
 
   .btn {
